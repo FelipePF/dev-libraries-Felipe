@@ -96,6 +96,23 @@ repositório `flight-computer`).
 > documentada. Antes de tornar este repositório público, confirme a origem do
 > arquivo ou substitua pelo STEP oficial do componente.
 
+### PLACALORA (adaptador LoRa RFM95W com SMA)
+
+Placa `placalora rev 1` (PR `flight-computer#42`): 39,14 × 38,29 mm, headers
+J1/J2 1x8 (pinos 1–8 e 9–16) e conector SMA (pinos 17 `SMA_ANT` e 18
+`SMA_GND`).
+
+| Arquivo | Origem |
+|---|---|
+| `symbols/PLACALORA.kicad_sym` | Símbolo gerado a partir dos nets dos headers J1/J2 da placa |
+| `footprints/PLACALORA.pretty/PLACALORA.kicad_mod` | Footprint gerado a partir da PCB: pads dos headers e do SMA, contorno e courtyard |
+| `packages3d/PLACALORA/PLACALORA.step` | Exportado da PCB com `kicad-cli pcb export step --user-origin 140.48x92.66mm`. **Contém só o corpo da placa**, sem headers, SMA e módulo RFM95W |
+
+> **Atenção:** o pino `ANT` (J1.1) não tem trilha na PCB (known issue 1 da PR).
+> O SMA aparece como `SMA_ANT`/`SMA_GND` e não está ligado ao `ANT` do header.
+> O modelo 3D precisa ser reexportado em uma máquina com as bibliotecas 3D do
+> KiCad instaladas para incluir os componentes.
+
 ### MICROSD (módulo de cartão MicroSD)
 
 Módulo genérico de cartão MicroSD (registro de voo), SPI, header TH de 6 pinos

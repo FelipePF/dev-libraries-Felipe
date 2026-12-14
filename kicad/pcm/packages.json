@@ -139,6 +139,34 @@
                     "install_size": 156945
                 }
             ]
+        },
+        {
+            "name": "LoRa RFM95W breakout with SMA",
+            "description": "Placa adaptadora LoRa RFM95W com conector SMA (placalora rev 1), headers 1x8.",
+            "description_full": "Placa adaptadora LoRa RFM95W com conector SMA (placalora rev 1), headers 1x8. Símbolo com footprint associado, footprint e modelo 3D, do repositório Serra Rocketry dev-libraries. Dimensões nominais: conferir com paquímetro antes de produção (ver README do repositório).",
+            "identifier": "com.github.serra-rocketry.placalora",
+            "type": "library",
+            "author": {
+                "name": "Serra Rocketry",
+                "contact": {
+                    "web": "https://github.com/Serra-Rocketry/dev-libraries"
+                }
+            },
+            "license": "unrestricted",
+            "resources": {
+                "homepage": "https://github.com/Serra-Rocketry/dev-libraries"
+            },
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "status": "testing",
+                    "kicad_version": "10.0",
+                    "download_url": "https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/main/kicad/pcm/packages/com.github.serra-rocketry.placalora-1.0.0.zip",
+                    "download_sha256": "7da52176013e7277ab1cd3d863548c92ab2d42fd3aa2c8a80ec2943a172832ed",
+                    "download_size": 13245,
+                    "install_size": 51937
+                }
+            ]
         }
     ]
 }

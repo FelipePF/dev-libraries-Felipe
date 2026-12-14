@@ -34,6 +34,7 @@ COMPONENTS = {
     "BMP280": ("BMP280 barometer", "Barômetro Bosch BMP280 (módulo GY-BMP280), I2C/SPI."),
     "BMP390": ("BMP390 barometer", "Barômetro Bosch BMP390 (módulo CJMCU-390), I2C/SPI."),
     "ICM20602": ("ICM20602 IMU", "IMU TDK ICM-20602 (módulo GY-ICM20602), I2C/SPI."),
+    "PLACALORA": ("LoRa RFM95W breakout with SMA", "Placa adaptadora LoRa RFM95W com conector SMA (placalora rev 1), headers 1x8."),
 }
 
 EXCLUDED = {
