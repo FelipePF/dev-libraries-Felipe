@@ -59,6 +59,25 @@ repositório `flight-computer`).
 > documentada. Antes de tornar este repositório público, confirme a origem do
 > arquivo ou substitua pelo STEP oficial do componente.
 
+### GY-NEO-M8N (u-blox NEO-M8N)
+
+Módulo GNSS/GPS UART, no módulo **GY-GPSV3-NEO-M8N**: placa de 36 × 25,8 mm,
+antena cerâmica de 25 × 25 mm, header TH de 4 pinos em pitch 2,54 mm
+(GND, TXD, RXD, VCC) e 4 furos de fixação Ø3 mm nos cantos. Segue a pinagem do
+schematic `Telemetria Foguete` (resp. `hardware/Telemetria Foguete` no
+repositório `flight-computer`), com pinos renomeados conforme a u-blox
+(`TX` → `TXD`, `RX` → `RXD`).
+
+| Arquivo | Origem |
+|---|---|
+| `symbols/GY-NEO-M8N.kicad_sym` | Símbolo `My_Library:GPS` embutido no schematic `Telemetria Foguete`, renomeado para o padrão |
+| `footprints/GY-NEO-M8N.pretty/GY-NEO-M8N.kicad_mod` | Redesenhado a partir dos dados do módulo (placa 36 × 25,8 mm, pitch 2,54 mm, furos Ø3 mm) — footprint original `Library m1:GPS` não encontrado |
+| `packages3d/GY-NEO-M8N/GY-NEO-M8N.step` | Modelo 3D do módulo gerado em casa (PCB + header + antena + furos), sem restrição de licença |
+
+> **Atenção:** dimensões da placa (36 × 25,8 mm), posição do header e dos furos
+> de fixação são **valores nominais de páginas de fornecedores (javanelec,
+> TinyTronics), não medidos com paquímetro**. Antes de usar o footprint em
+> produção, medir com paquímetro e ajustar a posição dos pads/furos.
 ### ICM20602 (TDK InvenSense)
 
 IMU de 6 eixos (acelerômetro + giroscópio), no **módulo breakout GY-ICM20602**:
