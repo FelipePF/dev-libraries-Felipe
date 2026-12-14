@@ -58,3 +58,22 @@ repositório `flight-computer`).
 > terceiros (`RFM95 LoRa v15.step`) e a licença de redistribuição não está
 > documentada. Antes de tornar este repositório público, confirme a origem do
 > arquivo ou substitua pelo STEP oficial do componente.
+
+### BMP280 (Bosch, módulo breakout)
+
+Barômetro de pressão e temperatura, no **módulo breakout GY-BMP280**: placa de
+11,5 × 15 mm com header TH de 6 pinos em pitch 2,54 mm (VCC, GND, SCL, SDA,
+CSB, SDO). Em I²C (endereço 0x76 por padrão, 0x77 com SDO em VCC); o CSB
+selectiona I²C (pull-up onboard) ou SPI. A decisão chip vs. módulo seguiu o
+precedente do ICM20602: os assets do flight computer codificam módulos.
+
+| Arquivo | Origem |
+|---|---|
+| `symbols/BMP280.kicad_sym` | Redesenhado com pinos conferidos no datasheet da Bosch (nomes do módulo: SCL/SDA/CSB/SDO) |
+| `footprints/BMP280.pretty/BMP280.kicad_mod` | Redesenhado a partir dos dados do módulo (placa 11,5 × 15 mm, pitch 2,54 mm) |
+| `packages3d/BMP280/BMP280.step` | Modelo 3D do módulo gerado em casa (PCB + header + chip), sem restrição de licença |
+
+> **Atenção:** dimensões da placa (11,5 × 15 mm) são **valores nominais de
+> páginas de fornecedores (GY-BMP280-3.3), não medidas com paquímetro**. O
+> header de 6 pinos é mais largo que a placa no módulo real — conferir com
+> paquímetro antes de usar o footprint em produção.
