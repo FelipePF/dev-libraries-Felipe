@@ -59,6 +59,24 @@ repositório `flight-computer`).
 > documentada. Antes de tornar este repositório público, confirme a origem do
 > arquivo ou substitua pelo STEP oficial do componente.
 
+### BMP390 (Bosch, módulo breakout)
+
+Barômetro de pressão e temperatura (sucessor do BMP280), no **módulo breakout
+CJMCU-390**: placa de 19 × 19 mm com header TH de 6 pinos em pitch 2,54 mm
+(VCC, GND, SCL, SDA, CSB, SDO). Em I²C (endereço 0x77 por padrão, 0x76 com SDO
+em GND). Atenção à diferença de pinagem em relação ao BMP280 do chip (LGA-10
+2,0 × 2,0 mm): o símbolo aqui é do módulo, não do chip.
+
+| Arquivo | Origem |
+|---|---|
+| `symbols/BMP390.kicad_sym` | Redesenhado com pinos conferidos no datasheet da Bosch (nomes do módulo: SCL/SDA/CSB/SDO) |
+| `footprints/BMP390.pretty/BMP390.kicad_mod` | Redesenhado a partir dos dados do módulo (placa 19 × 19 mm, pitch 2,54 mm) |
+| `packages3d/BMP390/BMP390.step` | Modelo 3D do módulo gerado em casa (PCB + header + chip), sem restrição de licença |
+
+> **Atenção:** dimensões da placa (19 × 19 mm) são **valores nominais de página
+> de fornecedor (Usinainfo), não medidos com paquímetro** — e há variantes de
+> módulo BMP390 com tamanhos diferentes. Antes de usar o footprint em produção,
+> medir com paquímetro e ajustar.
 ### MICROSD (módulo de cartão MicroSD)
 
 Módulo genérico de cartão MicroSD (registro de voo), SPI, header TH de 6 pinos
