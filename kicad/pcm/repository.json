@@ -1,0 +1,17 @@
+{
+    "$schema": "https://go.kicad.org/pcm/schemas/v2",
+    "schema_version": 2,
+    "name": "Serra Rocketry - dev-libraries",
+    "maintainer": {
+        "name": "Serra Rocketry",
+        "contact": {
+            "web": "https://github.com/Serra-Rocketry/dev-libraries"
+        }
+    },
+    "packages": {
+        "url": "https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/main/kicad/pcm/packages.json",
+        "sha256": "2f9da207974cbb30897bb156049b7ff8d864d627af38738d0aeda2f76941a50e",
+        "update_timestamp": 1797286969,
+        "update_time_utc": "2026-12-14 22:22:49"
+    }
+}
