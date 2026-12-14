@@ -77,3 +77,77 @@ em GND). Atenção à diferença de pinagem em relação ao BMP280 do chip (LGA-
 > de fornecedor (Usinainfo), não medidos com paquímetro** — e há variantes de
 > módulo BMP390 com tamanhos diferentes. Antes de usar o footprint em produção,
 > medir com paquímetro e ajustar.
+### MICROSD (módulo de cartão MicroSD)
+
+Módulo genérico de cartão MicroSD (registro de voo), SPI, header TH de 6 pinos
+(VCC, CS, MOSI, SCK, MISO, GND), placa de 18 × 24 mm, pitch de 2,72 mm.
+
+| Arquivo | Origem |
+|---|---|
+| `symbols/MICROSD.kicad_sym` | Símbolo `SD_Card_mini_module` do flight computer (resp. `hardware/electronics` no repositório `flight-computer`), pinos renomeados conforme o padrão (`CLK` → `SCK`) |
+| `footprints/MICROSD.pretty/MICROSD.kicad_mod` | Footprint `SD Card mini module` do flight computer (resp. `hardware/electronics.pretty`), geometria preservada e recentrada |
+| `packages3d/MICROSD/MICROSD.step` | Modelo 3D do módulo gerado em casa (PCB 18 × 24 × 1,6 mm + header de 6 pinos + slot do cartão), sem restrição de licença |
+
+Validado contra o schematic `Telemetria Foguete` (resp. `hardware/Telemetria
+Foguete` no repositório `flight-computer`).
+
+> **Atenção:** dimensões nominais herdadas do projeto original, **não medidas
+> com paquímetro**. Antes de usar o footprint em produção, conferir pitch dos
+> pinos (2,72 mm no arquivo de origem), largura da placa e posição do slot com
+> o módulo físico.
+
+### BMP280 (Bosch, módulo breakout)
+
+Barômetro de pressão e temperatura, no **módulo breakout GY-BMP280**: placa de
+11,5 × 15 mm com header TH de 6 pinos em pitch 2,54 mm (VCC, GND, SCL, SDA,
+CSB, SDO). Em I²C (endereço 0x76 por padrão, 0x77 com SDO em VCC); o CSB
+selectiona I²C (pull-up onboard) ou SPI. A decisão chip vs. módulo seguiu o
+precedente do ICM20602: os assets do flight computer codificam módulos.
+
+| Arquivo | Origem |
+|---|---|
+| `symbols/BMP280.kicad_sym` | Redesenhado com pinos conferidos no datasheet da Bosch (nomes do módulo: SCL/SDA/CSB/SDO) |
+| `footprints/BMP280.pretty/BMP280.kicad_mod` | Redesenhado a partir dos dados do módulo (placa 11,5 × 15 mm, pitch 2,54 mm) |
+| `packages3d/BMP280/BMP280.step` | Modelo 3D do módulo gerado em casa (PCB + header + chip), sem restrição de licença |
+
+> **Atenção:** dimensões da placa (11,5 × 15 mm) são **valores nominais de
+> páginas de fornecedores (GY-BMP280-3.3), não medidas com paquímetro**. O
+> header de 6 pinos é mais largo que a placa no módulo real — conferir com
+> paquímetro antes de usar o footprint em produção.
+### GY-NEO-M8N (u-blox NEO-M8N)
+
+Módulo GNSS/GPS UART, no módulo **GY-GPSV3-NEO-M8N**: placa de 36 × 25,8 mm,
+antena cerâmica de 25 × 25 mm, header TH de 4 pinos em pitch 2,54 mm
+(GND, TXD, RXD, VCC) e 4 furos de fixação Ø3 mm nos cantos. Segue a pinagem do
+schematic `Telemetria Foguete` (resp. `hardware/Telemetria Foguete` no
+repositório `flight-computer`), com pinos renomeados conforme a u-blox
+(`TX` → `TXD`, `RX` → `RXD`).
+
+| Arquivo | Origem |
+|---|---|
+| `symbols/GY-NEO-M8N.kicad_sym` | Símbolo `My_Library:GPS` embutido no schematic `Telemetria Foguete`, renomeado para o padrão |
+| `footprints/GY-NEO-M8N.pretty/GY-NEO-M8N.kicad_mod` | Redesenhado a partir dos dados do módulo (placa 36 × 25,8 mm, pitch 2,54 mm, furos Ø3 mm) — footprint original `Library m1:GPS` não encontrado |
+| `packages3d/GY-NEO-M8N/GY-NEO-M8N.step` | Modelo 3D do módulo gerado em casa (PCB + header + antena + furos), sem restrição de licença |
+
+> **Atenção:** dimensões da placa (36 × 25,8 mm), posição do header e dos furos
+> de fixação são **valores nominais de páginas de fornecedores (javanelec,
+> TinyTronics), não medidos com paquímetro**. Antes de usar o footprint em
+> produção, medir com paquímetro e ajustar a posição dos pads/furos.
+### ICM20602 (TDK InvenSense)
+
+IMU de 6 eixos (acelerômetro + giroscópio), no **módulo breakout GY-ICM20602**:
+placa de 25.4 × 16 mm com header TH de 8 pinos em pitch 2.54 mm
+(VCC, GND, SCL, SDA, AD0, CS, INT, FSYNC). Funciona em I2C (AD0 define o
+endereço) ou SPI (via CS).
+
+| Arquivo | Origem |
+|---|---|
+| `symbols/ICM20602.kicad_sym` | Símbolo do módulo extraído da `custom_lib.kicad_sym` do flight computer; pinos renomeados para a nomenclatura do datasheet (`SAO` → `AD0`, `FSY` → `FSYNC`) |
+| `footprints/ICM20602.pretty/ICM20602.kicad_mod` | Footprint redesenhado a partir do flight-computer, com pitch normalizado para 2.54 mm (o original tinha furos fora do pitch nominal) |
+| `packages3d/ICM20602/ICM20602.step` | Modelo 3D gerado (caixa da PCB + header), origem própria, sem restrição de licença |
+
+> **Pendências de verificação (issue #6):** as dimensões da placa e a
+> posição da fileira de pinos são valores nominais de módulo GY — conferir
+> com paquímetro no módulo físico antes de produzir. O passo seguinte do
+> símbolo (I2C vs SPI na API do driver) é tratado na issue #12 do
+> flight-computer.
