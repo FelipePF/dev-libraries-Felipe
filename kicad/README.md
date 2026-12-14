@@ -39,6 +39,43 @@ kicad/
 
    Ajuste `${KIPRJMOD}` para o caminho relativo real até este repositório.
 
+## Instalação pelo KiCad (Plugin and Content Manager)
+
+Cada componente é um pacote próprio, com símbolo, footprint e modelo 3D. Ao
+instalar, o KiCad registra as bibliotecas sozinho, sem editar as library tables.
+
+1. No KiCad 10: `Plugin and Content Manager` → botão `Manage…` → `Add`.
+2. Cole a URL do repositório:
+
+   ```
+   https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/main/kicad/pcm/repository.json
+   ```
+
+3. Na aba `Libraries`, instale os componentes desejados. Cada um vira as
+   bibliotecas `PCM_<componente>` (símbolo e footprint).
+
+Ao colocar o símbolo no esquemático, o campo `Footprint` já vem preenchido com o
+footprint correto (`PCM_<componente>:<componente>`). O modelo 3D é instalado em
+`${KICAD10_3RD_PARTY}/3dmodels/`, sem configurar variáveis.
+
+> O prefixo `PCM_` é o padrão do KiCad. Se for alterado em `Preferences >
+> Packages and Updates`, o link símbolo → footprint deixa de funcionar.
+
+### Gerar os pacotes
+
+Os pacotes ficam em `kicad/pcm/` e são gerados por `kicad/pcm/build.py`. Depois
+de alterar qualquer componente, rode:
+
+```
+python3 kicad/pcm/build.py            # URLs na branch main
+python3 kicad/pcm/build.py --ref <branch>   # para testar numa branch
+```
+
+O script adiciona o `Footprint` do símbolo e converte o caminho do modelo 3D
+para o local de instalação do PCM. Os arquivos da pasta `symbols/`,
+`footprints/` e `packages3d/` continuam usando `${SERRA_PACKAGES3D}` para uso
+manual.
+
 ## Componentes
 
 ### RFM95W-915S2 (HopeRF)
@@ -59,24 +96,6 @@ repositório `flight-computer`).
 > documentada. Antes de tornar este repositório público, confirme a origem do
 > arquivo ou substitua pelo STEP oficial do componente.
 
-### BMP390 (Bosch, módulo breakout)
-
-Barômetro de pressão e temperatura (sucessor do BMP280), no **módulo breakout
-CJMCU-390**: placa de 19 × 19 mm com header TH de 6 pinos em pitch 2,54 mm
-(VCC, GND, SCL, SDA, CSB, SDO). Em I²C (endereço 0x77 por padrão, 0x76 com SDO
-em GND). Atenção à diferença de pinagem em relação ao BMP280 do chip (LGA-10
-2,0 × 2,0 mm): o símbolo aqui é do módulo, não do chip.
-
-| Arquivo | Origem |
-|---|---|
-| `symbols/BMP390.kicad_sym` | Redesenhado com pinos conferidos no datasheet da Bosch (nomes do módulo: SCL/SDA/CSB/SDO) |
-| `footprints/BMP390.pretty/BMP390.kicad_mod` | Redesenhado a partir dos dados do módulo (placa 19 × 19 mm, pitch 2,54 mm) |
-| `packages3d/BMP390/BMP390.step` | Modelo 3D do módulo gerado em casa (PCB + header + chip), sem restrição de licença |
-
-> **Atenção:** dimensões da placa (19 × 19 mm) são **valores nominais de página
-> de fornecedor (Usinainfo), não medidos com paquímetro** — e há variantes de
-> módulo BMP390 com tamanhos diferentes. Antes de usar o footprint em produção,
-> medir com paquímetro e ajustar.
 ### MICROSD (módulo de cartão MicroSD)
 
 Módulo genérico de cartão MicroSD (registro de voo), SPI, header TH de 6 pinos
@@ -96,24 +115,6 @@ Foguete` no repositório `flight-computer`).
 > pinos (2,72 mm no arquivo de origem), largura da placa e posição do slot com
 > o módulo físico.
 
-### BMP280 (Bosch, módulo breakout)
-
-Barômetro de pressão e temperatura, no **módulo breakout GY-BMP280**: placa de
-11,5 × 15 mm com header TH de 6 pinos em pitch 2,54 mm (VCC, GND, SCL, SDA,
-CSB, SDO). Em I²C (endereço 0x76 por padrão, 0x77 com SDO em VCC); o CSB
-selectiona I²C (pull-up onboard) ou SPI. A decisão chip vs. módulo seguiu o
-precedente do ICM20602: os assets do flight computer codificam módulos.
-
-| Arquivo | Origem |
-|---|---|
-| `symbols/BMP280.kicad_sym` | Redesenhado com pinos conferidos no datasheet da Bosch (nomes do módulo: SCL/SDA/CSB/SDO) |
-| `footprints/BMP280.pretty/BMP280.kicad_mod` | Redesenhado a partir dos dados do módulo (placa 11,5 × 15 mm, pitch 2,54 mm) |
-| `packages3d/BMP280/BMP280.step` | Modelo 3D do módulo gerado em casa (PCB + header + chip), sem restrição de licença |
-
-> **Atenção:** dimensões da placa (11,5 × 15 mm) são **valores nominais de
-> páginas de fornecedores (GY-BMP280-3.3), não medidas com paquímetro**. O
-> header de 6 pinos é mais largo que a placa no módulo real — conferir com
-> paquímetro antes de usar o footprint em produção.
 ### GY-NEO-M8N (u-blox NEO-M8N)
 
 Módulo GNSS/GPS UART, no módulo **GY-GPSV3-NEO-M8N**: placa de 36 × 25,8 mm,
@@ -133,6 +134,42 @@ repositório `flight-computer`), com pinos renomeados conforme a u-blox
 > de fixação são **valores nominais de páginas de fornecedores (javanelec,
 > TinyTronics), não medidos com paquímetro**. Antes de usar o footprint em
 > produção, medir com paquímetro e ajustar a posição dos pads/furos.
+### BMP280 (Bosch, módulo breakout)
+
+Barômetro de pressão e temperatura, no **módulo breakout GY-BMP280**: placa de
+11,5 × 15 mm com header TH de 6 pinos em pitch 2,54 mm (VCC, GND, SCL, SDA,
+CSB, SDO). Em I²C (endereço 0x76 por padrão, 0x77 com SDO em VCC); o CSB
+selectiona I²C (pull-up onboard) ou SPI. A decisão chip vs. módulo seguiu o
+precedente do ICM20602: os assets do flight computer codificam módulos.
+
+| Arquivo | Origem |
+|---|---|
+| `symbols/BMP280.kicad_sym` | Redesenhado com pinos conferidos no datasheet da Bosch (nomes do módulo: SCL/SDA/CSB/SDO) |
+| `footprints/BMP280.pretty/BMP280.kicad_mod` | Redesenhado a partir dos dados do módulo (placa 11,5 × 15 mm, pitch 2,54 mm) |
+| `packages3d/BMP280/BMP280.step` | Modelo 3D do módulo gerado em casa (PCB + header + chip), sem restrição de licença |
+
+> **Atenção:** dimensões da placa (11,5 × 15 mm) são **valores nominais de
+> páginas de fornecedores (GY-BMP280-3.3), não medidas com paquímetro**. O
+> header de 6 pinos é mais largo que a placa no módulo real — conferir com
+> paquímetro antes de usar o footprint em produção.
+### BMP390 (Bosch, módulo breakout)
+
+Barômetro de pressão e temperatura (sucessor do BMP280), no **módulo breakout
+CJMCU-390**: placa de 19 × 19 mm com header TH de 6 pinos em pitch 2,54 mm
+(VCC, GND, SCL, SDA, CSB, SDO). Em I²C (endereço 0x77 por padrão, 0x76 com SDO
+em GND). Atenção à diferença de pinagem em relação ao BMP280 do chip (LGA-10
+2,0 × 2,0 mm): o símbolo aqui é do módulo, não do chip.
+
+| Arquivo | Origem |
+|---|---|
+| `symbols/BMP390.kicad_sym` | Redesenhado com pinos conferidos no datasheet da Bosch (nomes do módulo: SCL/SDA/CSB/SDO) |
+| `footprints/BMP390.pretty/BMP390.kicad_mod` | Redesenhado a partir dos dados do módulo (placa 19 × 19 mm, pitch 2,54 mm) |
+| `packages3d/BMP390/BMP390.step` | Modelo 3D do módulo gerado em casa (PCB + header + chip), sem restrição de licença |
+
+> **Atenção:** dimensões da placa (19 × 19 mm) são **valores nominais de página
+> de fornecedor (Usinainfo), não medidos com paquímetro** — e há variantes de
+> módulo BMP390 com tamanhos diferentes. Antes de usar o footprint em produção,
+> medir com paquímetro e ajustar.
 ### ICM20602 (TDK InvenSense)
 
 IMU de 6 eixos (acelerômetro + giroscópio), no **módulo breakout GY-ICM20602**:
