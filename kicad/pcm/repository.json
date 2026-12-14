@@ -9,9 +9,9 @@
         }
     },
     "packages": {
-        "url": "https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/feat/kicad-pcm/kicad/pcm/packages.json",
-        "sha256": "f3febf314c8f004262152f3e9e33d9ef357af323b66237171c8f7f28ab40ee5b",
-        "update_timestamp": 1797269765,
-        "update_time_utc": "2026-12-14 17:36:05"
+        "url": "https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/main/kicad/pcm/packages.json",
+        "sha256": "98d142b7e3b173a087ad46225e24bd2c6fe0bae44eae99cfaa558af99a0abdc9",
+        "update_timestamp": 1797270344,
+        "update_time_utc": "2026-12-14 17:45:44"
     }
 }
