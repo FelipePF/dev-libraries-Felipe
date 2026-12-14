@@ -59,6 +59,25 @@ repositório `flight-computer`).
 > documentada. Antes de tornar este repositório público, confirme a origem do
 > arquivo ou substitua pelo STEP oficial do componente.
 
+### MICROSD (módulo de cartão MicroSD)
+
+Módulo genérico de cartão MicroSD (registro de voo), SPI, header TH de 6 pinos
+(VCC, CS, MOSI, SCK, MISO, GND), placa de 18 × 24 mm, pitch de 2,72 mm.
+
+| Arquivo | Origem |
+|---|---|
+| `symbols/MICROSD.kicad_sym` | Símbolo `SD_Card_mini_module` do flight computer (resp. `hardware/electronics` no repositório `flight-computer`), pinos renomeados conforme o padrão (`CLK` → `SCK`) |
+| `footprints/MICROSD.pretty/MICROSD.kicad_mod` | Footprint `SD Card mini module` do flight computer (resp. `hardware/electronics.pretty`), geometria preservada e recentrada |
+| `packages3d/MICROSD/MICROSD.step` | Modelo 3D do módulo gerado em casa (PCB 18 × 24 × 1,6 mm + header de 6 pinos + slot do cartão), sem restrição de licença |
+
+Validado contra o schematic `Telemetria Foguete` (resp. `hardware/Telemetria
+Foguete` no repositório `flight-computer`).
+
+> **Atenção:** dimensões nominais herdadas do projeto original, **não medidas
+> com paquímetro**. Antes de usar o footprint em produção, conferir pitch dos
+> pinos (2,72 mm no arquivo de origem), largura da placa e posição do slot com
+> o módulo físico.
+
 ### BMP280 (Bosch, módulo breakout)
 
 Barômetro de pressão e temperatura, no **módulo breakout GY-BMP280**: placa de
