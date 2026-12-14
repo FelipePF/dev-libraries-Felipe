@@ -39,6 +39,43 @@ kicad/
 
    Ajuste `${KIPRJMOD}` para o caminho relativo real até este repositório.
 
+## Instalação pelo KiCad (Plugin and Content Manager)
+
+Cada componente é um pacote próprio, com símbolo, footprint e modelo 3D. Ao
+instalar, o KiCad registra as bibliotecas sozinho, sem editar as library tables.
+
+1. No KiCad 10: `Plugin and Content Manager` → botão `Manage…` → `Add`.
+2. Cole a URL do repositório:
+
+   ```
+   https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/main/kicad/pcm/repository.json
+   ```
+
+3. Na aba `Libraries`, instale os componentes desejados. Cada um vira as
+   bibliotecas `PCM_<componente>` (símbolo e footprint).
+
+Ao colocar o símbolo no esquemático, o campo `Footprint` já vem preenchido com o
+footprint correto (`PCM_<componente>:<componente>`). O modelo 3D é instalado em
+`${KICAD10_3RD_PARTY}/3dmodels/`, sem configurar variáveis.
+
+> O prefixo `PCM_` é o padrão do KiCad. Se for alterado em `Preferences >
+> Packages and Updates`, o link símbolo → footprint deixa de funcionar.
+
+### Gerar os pacotes
+
+Os pacotes ficam em `kicad/pcm/` e são gerados por `kicad/pcm/build.py`. Depois
+de alterar qualquer componente, rode:
+
+```
+python3 kicad/pcm/build.py            # URLs na branch main
+python3 kicad/pcm/build.py --ref <branch>   # para testar numa branch
+```
+
+O script adiciona o `Footprint` do símbolo e converte o caminho do modelo 3D
+para o local de instalação do PCM. Os arquivos da pasta `symbols/`,
+`footprints/` e `packages3d/` continuam usando `${SERRA_PACKAGES3D}` para uso
+manual.
+
 ## Componentes
 
 ### RFM95W-915S2 (HopeRF)
