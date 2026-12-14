@@ -21,7 +21,7 @@
                     "version": "1.0.0",
                     "status": "testing",
                     "kicad_version": "10.0",
-                    "download_url": "https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/feat/kicad-pcm/kicad/pcm/packages/com.github.serra-rocketry.microsd-1.0.0.zip",
+                    "download_url": "https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/main/kicad/pcm/packages/com.github.serra-rocketry.microsd-1.0.0.zip",
                     "download_sha256": "668724766ece1f137a2f2a6c5d8d4c24b89b87d8f5c8de8874ebf5e57528bf46",
                     "download_size": 16464,
                     "install_size": 73110
@@ -49,7 +49,7 @@
                     "version": "1.0.0",
                     "status": "testing",
                     "kicad_version": "10.0",
-                    "download_url": "https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/feat/kicad-pcm/kicad/pcm/packages/com.github.serra-rocketry.gy-neo-m8n-1.0.0.zip",
+                    "download_url": "https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/main/kicad/pcm/packages/com.github.serra-rocketry.gy-neo-m8n-1.0.0.zip",
                     "download_sha256": "bbf6d6f5171de0082667d56585bb8d32ea745c8411c14f6bd026fcd44a3f5e3e",
                     "download_size": 14996,
                     "install_size": 65130
@@ -77,7 +77,7 @@
                     "version": "1.0.0",
                     "status": "testing",
                     "kicad_version": "10.0",
-                    "download_url": "https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/feat/kicad-pcm/kicad/pcm/packages/com.github.serra-rocketry.bmp280-1.0.0.zip",
+                    "download_url": "https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/main/kicad/pcm/packages/com.github.serra-rocketry.bmp280-1.0.0.zip",
                     "download_sha256": "05027879ae30197824d14051033e194ae37c1ad100e5abeda20b249d6bfa1df5",
                     "download_size": 16311,
                     "install_size": 73230
@@ -105,7 +105,7 @@
                     "version": "1.0.0",
                     "status": "testing",
                     "kicad_version": "10.0",
-                    "download_url": "https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/feat/kicad-pcm/kicad/pcm/packages/com.github.serra-rocketry.bmp390-1.0.0.zip",
+                    "download_url": "https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/main/kicad/pcm/packages/com.github.serra-rocketry.bmp390-1.0.0.zip",
                     "download_sha256": "72d4d991735e44da496d147b7619927230996e52765d6ea36bac1fcde315a8c7",
                     "download_size": 16317,
                     "install_size": 73203
@@ -133,7 +133,7 @@
                     "version": "1.0.0",
                     "status": "testing",
                     "kicad_version": "10.0",
-                    "download_url": "https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/feat/kicad-pcm/kicad/pcm/packages/com.github.serra-rocketry.icm20602-1.0.0.zip",
+                    "download_url": "https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/main/kicad/pcm/packages/com.github.serra-rocketry.icm20602-1.0.0.zip",
                     "download_sha256": "aa98f7b0eae791cb407ba5efe754da1cb20b2904e690f4d8985f0b87b5c4e9b6",
                     "download_size": 30112,
                     "install_size": 156945
