@@ -11,7 +11,7 @@
     "packages": {
         "url": "https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/main/kicad/pcm/packages.json",
         "sha256": "89c1fe3ec3a94832f170b728596653e458281a320ad6a3e809754cf355209c66",
-        "update_timestamp": 1797287318,
-        "update_time_utc": "2026-12-14 22:28:38"
+        "update_timestamp": 1797287431,
+        "update_time_utc": "2026-12-14 22:30:31"
     }
 }
