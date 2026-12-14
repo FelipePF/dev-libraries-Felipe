@@ -113,6 +113,30 @@ J1/J2 1x8 (pinos 1–8 e 9–16) e conector SMA (pinos 17 `SMA_ANT` e 18
 > O modelo 3D precisa ser reexportado em uma máquina com as bibliotecas 3D do
 > KiCad instaladas para incluir os componentes.
 
+### LSM6DS3 (IMU acelerômetro + giroscópio, breakout SparkFun SEN-13339)
+
+Breakout de 22,86 × 22,86 mm com o chip LGA-14 do LSM6DS3, headers 2,54 mm
+(JP1 1x6, JP3 1x5, JP2 3,3V e JP11 GND) e 4 furos de fixação de 3,302 mm.
+
+| Pino | Nome | Pino | Nome |
+|---|---|---|---|
+| 1 | CS | 7 | INT2 |
+| 2 | SDO/SA0 | 8 | INT1 |
+| 3 | SCL | 9 | OCS |
+| 4 | SDA | 10 | SCX |
+| 5 | 3.3V | 11 | SDX |
+| 6 | GND | 12 | 3.3V (JP2) |
+| | | 13 | GND (JP11) |
+
+| Arquivo | Origem |
+|---|---|
+| `symbols/LSM6DS3.kicad_sym` | Pinout e netlist do `LSM6DS3_Breakout.brd` do repositório oficial `sparkfun/LSM6DS3_Breakout` |
+| `footprints/LSM6DS3.pretty/LSM6DS3.kicad_mod` | Geometria dos headers e contorno lidos do mesmo `.brd` (pads PTH de 1,88 mm, furo de 1,016 mm) |
+| `packages3d/LSM6DS3/LSM6DS3.step` | Exportado de uma PCB com o footprint e o contorno. **Contém só o corpo da placa**, sem headers e sem o chip |
+
+> **Atenção:** o pino 1 usa pad redondo, não quadrado. Os pads de 1,88 mm
+> seguem o `.brd` de origem, não foram medidos. Conferir com o breakout físico.
+
 ### MICROSD (módulo de cartão MicroSD)
 
 Módulo genérico de cartão MicroSD (registro de voo), SPI, header TH de 6 pinos

@@ -167,6 +167,34 @@
                     "install_size": 51937
                 }
             ]
+        },
+        {
+            "name": "LSM6DS3 IMU breakout",
+            "description": "Breakout SparkFun SEN-13339 do IMU LSM6DS3 (acelerômetro + giroscópio), headers 2,54 mm.",
+            "description_full": "Breakout SparkFun SEN-13339 do IMU LSM6DS3 (acelerômetro + giroscópio), headers 2,54 mm. Símbolo com footprint associado, footprint e modelo 3D, do repositório Serra Rocketry dev-libraries. Dimensões nominais: conferir com paquímetro antes de produção (ver README do repositório).",
+            "identifier": "com.github.serra-rocketry.lsm6ds3",
+            "type": "library",
+            "author": {
+                "name": "Serra Rocketry",
+                "contact": {
+                    "web": "https://github.com/Serra-Rocketry/dev-libraries"
+                }
+            },
+            "license": "unrestricted",
+            "resources": {
+                "homepage": "https://github.com/Serra-Rocketry/dev-libraries"
+            },
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "status": "testing",
+                    "kicad_version": "10.0",
+                    "download_url": "https://raw.githubusercontent.com/Serra-Rocketry/dev-libraries/main/kicad/pcm/packages/com.github.serra-rocketry.lsm6ds3-1.0.0.zip",
+                    "download_sha256": "603ee7d0e5e3e99ca30f8da19d199c951ebcfb70ac1ec51868215d36278bd2e9",
+                    "download_size": 11461,
+                    "install_size": 44384
+                }
+            ]
         }
     ]
 }
