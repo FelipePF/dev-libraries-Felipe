@@ -1,0 +1,403 @@
+(kicad_symbol_lib
+	(version 20251024)
+	(generator "kicad_symbol_editor")
+	(generator_version "10.0")
+	(symbol "PLACALORA"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at 0 -14.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+		)
+		(property "Value" "PLACALORA"
+			(at 0 14.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+		)
+		(property "Datasheet" "https://rfsolutions.co.uk/downloads/1463993415RFM95_96_97_98W.pdf"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+		)
+		(property "Description" "Placa adaptadora LoRa RFM95W com conector SMA (placalora rev 1), headers J1/J2 1x8"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+		)
+		(symbol "PLACALORA_1_1"
+			(rectangle
+				(start -7.62 11.43)
+				(end 7.62 -11.43)
+				(stroke
+					(width 0)
+					(type solid)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin passive line
+				(at -10.16 8.89 0)
+				(length 2.54)
+				(name "ANT"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "1"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+			(pin power_in line
+				(at -10.16 6.35 0)
+				(length 2.54)
+				(name "GND"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "2"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+			(pin passive line
+				(at -10.16 3.81 0)
+				(length 2.54)
+				(name "DIO3"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "3"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+			(pin passive line
+				(at -10.16 1.27 0)
+				(length 2.54)
+				(name "DIO4"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "4"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+			(pin power_in line
+				(at -10.16 -1.27 0)
+				(length 2.54)
+				(name "VCC"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "5"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+			(pin passive line
+				(at -10.16 -3.81 0)
+				(length 2.54)
+				(name "DIO0"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "6"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+			(pin passive line
+				(at -10.16 -6.35 0)
+				(length 2.54)
+				(name "DIO1"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "7"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+			(pin passive line
+				(at -10.16 -8.89 0)
+				(length 2.54)
+				(name "DIO2"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "8"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+			(pin power_in line
+				(at 10.16 8.89 180)
+				(length 2.54)
+				(name "GND"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "9"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+			(pin passive line
+				(at 10.16 6.35 180)
+				(length 2.54)
+				(name "DIO5"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "10"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+			(pin passive line
+				(at 10.16 3.81 180)
+				(length 2.54)
+				(name "RESET"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "11"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+			(pin passive line
+				(at 10.16 1.27 180)
+				(length 2.54)
+				(name "NSS"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "12"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+			(pin passive line
+				(at 10.16 -1.27 180)
+				(length 2.54)
+				(name "SCK"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "13"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+			(pin passive line
+				(at 10.16 -3.81 180)
+				(length 2.54)
+				(name "MOSI"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "14"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+			(pin passive line
+				(at 10.16 -6.35 180)
+				(length 2.54)
+				(name "MISO"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "15"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+			(pin power_in line
+				(at 10.16 -8.89 180)
+				(length 2.54)
+				(name "GND"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "16"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+			(pin passive line
+				(at -2.54 -13.97 90)
+				(length 2.54)
+				(name "SMA_ANT"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "17"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+			(pin power_in line
+				(at 2.54 -13.97 90)
+				(length 2.54)
+				(name "SMA_GND"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+				(number "18"
+					(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
