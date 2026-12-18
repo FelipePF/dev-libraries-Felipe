@@ -160,7 +160,10 @@ def main() -> int:
     resumo_repo: dict[str, dict] = {}
 
     for repo in cfg["repos"]:
-        nome, root = repo["nome"], Path(repo["path"])
+        nome = repo["nome"]
+        root = Path(repo["path"])
+        if not root.is_absolute():
+            root = (BASE / root).resolve()
         if not root.is_dir():
             print(f"AVISO: não achei {root}", file=sys.stderr)
             continue

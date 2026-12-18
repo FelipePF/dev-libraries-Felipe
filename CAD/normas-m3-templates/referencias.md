@@ -1,7 +1,10 @@
 # Referências — Pacote M3 e templates
 
-Tabela de proveniência dos arquivos lidos e copiados. Caminhos relativos a
-`/home/vinicius/Documentos/projects/`. Fora da tabela: `.git`, `.history`,
+Tabela de proveniência dos arquivos lidos e copiados no snapshot de 07/10/2026.
+Caminhos relativos à raiz de cada repositório irmão (`../satellite`,
+`../flight-computer`, etc.). As linhas `satellite` referem-se ao branch
+`helike-i` (Helike I congelado); no Helike II (`satellite@dev`) só resta
+`hardware/mechanical/chassis/`. Fora da tabela: `.git`, `.history`,
 `.mcp-backups` e `~$*` (locks), que foram ignorados por serem artefatos —
 exceto quando listados explicitamente como armadilha.
 

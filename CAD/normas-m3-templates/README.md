@@ -1,6 +1,12 @@
 # Normas M3 e templates de folha — Serra Rocketry
 
-> Pacote de consulta do dev-libraries · usado em: `satellite`, `flight-computer`
+> Pacote de consulta do dev-libraries · snapshot de 07/10/2026 (Helike I)
+>
+> **Estado atual (Helike II):** o `satellite@dev` foi reestruturado e
+> `hardware/mechanical/` contém apenas `chassis/frame.*`; as peças e templates
+> originais seguem no histórico do Helike I (`satellite@helike-i`) e as peças M3
+> também no `flight-computer`. Este pacote preserva as cópias para referência;
+> os paths abaixo descrevem o snapshot de 07/10/2026.
 
 ## Quando usar
 
@@ -20,8 +26,8 @@ Use este pacote quando for:
   gerados pelo SolidWorks e não são legíveis por leitor de texto.
 - Formatos neutros aceitos pelo time (segundo `hardware/mechanical/README.md`):
   `.STEP` (AP214) para compartilhar/corte/CAM e `.STL` para impressão 3D.
-- Sem dependência de KiCad. Para o lado eletrônico, ver o pacote
-  `kicad/bibliotecas`.
+- Sem dependência de KiCad. Para o lado eletrônico, ver `kicad/`
+  (`symbols/`, `footprints/`, `packages3d/`).
 
 ## Passo a passo
 
@@ -33,9 +39,9 @@ Use este pacote quando for:
    `.SLDPRT` copiado. Nunca "Insert from file" a partir de um caminho absoluto
    de outra pessoa.
 3. Monte com as mates habituais (eixo do parafuso com o furo, face da porca
-   com a face da peça). As 4 peças aqui são as mesmas usadas em
-   `satellite` e `flight-computer` — são byte-idênticas, então o que serve lá
-   serve aqui.
+   com a face da peça). As 4 peças aqui são as mesmas usadas no `satellite`
+   (Helike I, branch `helike-i`) e no `flight-computer` — são byte-idênticas,
+   então o que serve lá serve aqui.
 4. Se a montagem for uma revisão, salve como `_v2`/`_v3` e mantenha o STEP
    neutro atualizado (regra do README mecânico: o STEP é a fonte de verdade
    para corte/CAM).
@@ -51,17 +57,17 @@ Use este pacote quando for:
 3. Salve o desenho junto da peça, em `hardware/mechanical/chassis/` ou na
    pasta da submontagem correspondente, seguindo o snake_case.
 
-Obs.: os dois templates só existem em `satellite/hardware/mechanical/`; o
-`flight-computer` não tem nenhum. É preciso copiá-los de lá (ou usar este
-pacote).
+Obs.: no snapshot, os dois templates existiam apenas em
+`satellite/hardware/mechanical/` (hoje no branch `helike-i`); o
+`flight-computer` não tem nenhum. Use as cópias em `exemplo/templates/`.
 
 ## Conteúdo deste pacote
 
 ### `exemplo/pecas-m3/` — 4 peças, 3.143.216 bytes (3,0 MiB)
 
-Todas em `hardware/mechanical/standoff/`, **byte-idênticas** entre
-`satellite` e `flight-computer` (mesmo sha256 nos dois repos — prova de que são
-a mesma peça copiada, não duas modelagens):
+No snapshot, todas em `hardware/mechanical/standoff/`, **byte-idênticas** entre
+`satellite@helike-i` e `flight-computer` (mesmo sha256 nos dois repos — prova de
+que são a mesma peça copiada, não duas modelagens):
 
 | Arquivo | sha256 | bytes | Origem registrada no arquivo |
 |---|---|---|---|
@@ -76,8 +82,9 @@ versionado em nenhum repositório — os STEP que existem nos repos são de
 componentes eletrônicos (ver abaixo), não destas porcas/parafusos.
 
 Os arquivos `~$m3_nut_2_4.SLDPRT` e `~$m3_screw_12.SLDPRT` (6 bytes cada) que
-existem em `satellite/hardware/mechanical/standoff/` são locks de sessão do
-SolidWorks e **não** foram copiados para este pacote.
+existem em `satellite/hardware/mechanical/standoff/` no histórico do Helike I
+(branch `helike-i`) são locks de sessão do SolidWorks e **não** foram copiados
+para este pacote.
 
 ### `exemplo/templates/` — 2 folhas, 1.016.067 bytes (992 KiB)
 
@@ -87,13 +94,14 @@ SolidWorks e **não** foram copiados para este pacote.
 | `A4_PORTRAIT_SERRA_ROCKETRY.slddrt` | `32c50c0ff096df5f56a90a1b0afe5fb6c085f2337290ac1c79805071fd86795c` | 507.421 |
 
 Formatos de folha (sheet format) do SolidWorks em A4 paisagem e A4 retrato, com
-o nome do time no nome do arquivo. Ficam em `satellite/hardware/mechanical/`
-(na raiz da pasta, ao lado do README) e são usados com os desenhos `.SLDDRW`.
-Só o satellite tem.
+o nome do time no nome do arquivo. No snapshot ficavam em
+`satellite/hardware/mechanical/` (na raiz da pasta, ao lado do README; hoje no
+branch `helike-i`), são usados com os desenhos `.SLDDRW` e só o satellite os
+tinha.
 
 ### Convenções do time (lidas em `hardware/mechanical/README.md`)
 
-O arquivo é **byte-idêntico** nos dois repos
+No snapshot, o arquivo era **byte-idêntico** nos dois repos
 (sha256 `b76ecfc56358e7f24bbd45657cf17ad242621ea713c074e59bb7a31b2c5c1fb6`):
 
 - Árvore descrita: `assembly/` (montagens gerais `.SLDASM`), `chassis/` (corpo
@@ -109,13 +117,15 @@ O arquivo é **byte-idêntico** nos dois repos
   imprimível); "mantenha o STEP neutro sempre atualizado como fonte de verdade
   para corte/CAM"; anotar no README quando subir nova revisão.
 
-**Realidade no flight-computer:** das 5 pastas descritas, **3 não existem**
-(`assembly/`, `chassis/`, `srab/`). O `hardware/mechanical/` de lá tem só
-`README.md`, `standoff/` (as mesmas 4 peças M3) e `electronics/`
-(`electronics.step`). Ou seja, o README documenta a estrutura do satellite, não
-a do flight-computer.
+**Realidade no flight-computer (snapshot):** das 5 pastas descritas, **3 não
+existem** (`assembly/`, `chassis/`, `srab/`). O `hardware/mechanical/` de lá
+tem só `README.md`, `standoff/` (as mesmas 4 peças M3) e `electronics/`
+(`electronics.step`). Ou seja, o README documentava a estrutura do satellite
+Helike I, não a do flight-computer.
 
 ### STEP de componentes comprados (existe em `electronics/`, não é peça padrão)
+
+Arquivos observados no snapshot (hoje no `satellite@helike-i` / `flight-computer`):
 
 | Arquivo | sha256 (12) | bytes | Observação |
 |---|---|---|---|
@@ -152,6 +162,9 @@ Para adicionar um M5 (ou qualquer outra peça) ao pacote:
 
 ## Armadilhas
 
+Armadilhas observadas no snapshot de 07/10/2026; os itens do `satellite`
+valem para o branch `helike-i` (Helike I congelado).
+
 | O que acontece | Por quê | Origem (repo/arquivo) |
 |---|---|---|
 | Você segue o README e cria `assembly/`, `chassis/`, `srab/` no flight-computer, ou acha que a montagem do FC está "perdida" | O `mechanical/README.md` descreve 5 pastas, mas ele é byte-idêntico em ambos os repos e só descreve a realidade do satellite; no flight-computer `assembly/`, `chassis/` e `srab/` **não existem** | `flight-computer/hardware/mechanical/README.md` vs conteúdo de `flight-computer/hardware/mechanical/` (só `README.md`, `standoff/`, `electronics/`) |
@@ -182,7 +195,8 @@ Para adicionar um M5 (ou qualquer outra peça) ao pacote:
 ## Referências
 
 - `referencias.md` deste pacote — tabela repo | arquivo | o que tem lá.
-- `satellite/hardware/mechanical/README.md` e
+- `satellite@helike-i:hardware/mechanical/README.md` e
   `flight-computer/hardware/mechanical/README.md` — convenções do time
   (byte-idênticos entre si).
-- Pacote irmão `kicad/bibliotecas` — lado eletrônico dos mesmos projetos.
+- Biblioteca eletrônica `kicad/` (`symbols/`, `footprints/`, `packages3d/`) —
+  lado eletrônico dos mesmos projetos.

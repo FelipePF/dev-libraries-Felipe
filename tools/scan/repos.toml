@@ -97,22 +97,23 @@ gunicorn = "ferramenta"
 pytest = "ferramenta"
 ruff = "ferramenta"
 
+# Caminhos relativos à raiz do dev-libraries (repositórios irmãos em ../)
 [[repos]]
 nome = "satellite"
-path = "/home/vinicius/Documentos/projects/satellite"
+path = "../satellite"
 
 [[repos]]
 nome = "flight-computer"
-path = "/home/vinicius/Documentos/projects/flight-computer"
+path = "../flight-computer"
 
 [[repos]]
 nome = "recovery-webui"
-path = "/home/vinicius/Documentos/projects/recovery-webui"
+path = "../recovery-webui"
 
 [[repos]]
 nome = "analysis"
-path = "/home/vinicius/Documentos/projects/analysis"
+path = "../analysis"
 
 [[repos]]
 nome = "flight-simulations"
-path = "/home/vinicius/Documentos/projects/flight-simulations"
+path = "../flight-simulations"
