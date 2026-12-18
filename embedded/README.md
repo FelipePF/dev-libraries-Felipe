@@ -62,6 +62,11 @@ embedded/
 │   │   ├── include/
 │   │   │   └── lsm6ds3.h           # API pública, registradores e macros
 │   │   └── lsm6ds3.c               # Implementação (I2C + regras do sensor)
+│   ├── bmp280/
+│   │   ├── CMakeLists.txt          # idf_component_register(...)
+│   │   ├── include/
+│   │   │   └── bmp280.h            # API pública, registradores e BMP280 vs BMP390
+│   │   └── bmp280.c                # Implementação (I2C, NVM, compensação Bosch)
 │   └── microsd/
 │       ├── CMakeLists.txt          # idf_component_register(...)
 │       ├── include/
@@ -75,6 +80,12 @@ embedded/
 │   │   └── main/
 │   │       ├── CMakeLists.txt      # Registra main.c e REQUIRES o driver
 │   │       └── main.c              # Monta o I2C e lê o sensor em loop
+│   ├── test_bmp280/
+│   │   ├── CMakeLists.txt          # Projeto ESP-IDF; expõe ../../components
+│   │   ├── platformio.ini          # Ambiente de build/flash
+│   │   └── main/
+│   │       ├── CMakeLists.txt      # Registra main.c e REQUIRES bmp280
+│   │       └── main.c              # Self-test Bosch, calibração e leitura I2C
 │   └── test_microsd/
 │       ├── CMakeLists.txt          # Projeto ESP-IDF; expõe ../../components
 │       ├── platformio.ini          # Ambiente de build/flash
@@ -143,6 +154,48 @@ idf_component_register(
 | `LSM6DS3_ACCEL_MG_PER_LSB`         | 0.244 mg/LSB (±8 g).                                                                                                      |
 | `LSM6DS3_GYRO_MDPS_PER_LSB`        | 17.50 mdps/LSB (±500 dps).                                                                                                |
 | `LSM6DS3_I2C_ADDR_SA0_LOW/HIGH`    | Endereços I2C de 7 bits.                                                                                                  |
+
+## Componente `bmp280`
+
+Driver do barômetro **Bosch BMP280** (pressão barométrica e temperatura) sobre
+`driver/i2c_master.h`, seguindo o mesmo modelo do `sensor_lsm6ds3`: o driver
+não cria o barramento I2C e recebe `i2c_master_dev_handle_t` da aplicação.
+
+### Papel na aviônica (BMP280 vs. BMP390)
+
+- **BMP390 → sensor principal:** acurácia relativa de ±3 Pa (~±0,25 m), ruído
+  RMS típico de 0,02–0,9 Pa, deriva térmica ±0,6 Pa/K e ODR de até 200 Hz com
+  FIFO — ideal para altimetria de precisão e detecção de apogeu.
+- **BMP280 → sensor secundário / backup:** acurácia relativa de ±12 Pa
+  (~±1,0 m), ruído RMS ~0,5 Pa com filtro IIR 4 e ~26,3 Hz em ultra-alta
+  resolução (`osrs_p = ×16`, 20 bits) — ideal para redundância em voo e testes
+  de bancada.
+
+### Configuração padrão (`bmp280_init`)
+
+- Verifica Chip ID em `0xD0`: aceita `0x58` (BMP280) e rejeita explicitamente
+  `0x60` (BME280, que possui sensor de umidade).
+- Aplica soft reset (`0xE0 = 0xB6`), aguarda cópia da NVM (`status[0]`
+  `im_update == 0`) e lê os 24 bytes de calibração de fábrica (`0x88..0x9F`).
+- Configura `config` (`0xF5 = 0x08`: standby `0,5 ms`, filtro IIR = `4`) em
+  Sleep Mode antes de escrever `ctrl_meas` (`0xF4 = 0x57`: `osrs_t = ×2`,
+  `osrs_p = ×16`, modo Normal, ~26,3 Hz).
+- Faz leitura burst de 6 bytes (`0xF7..0xFC`, shadowing interno) e aplica as
+  fórmulas oficiais de compensação do datasheet Bosch (32/64 bits Q24.8).
+
+### API pública (`bmp280`)
+
+| Símbolo | Descrição |
+| ------- | --------- |
+| `bmp280_init(bmp, dev)` | Valida Chip ID (`0x58`), faz reset, lê calibração NVM e aplica o preset padrão. |
+| `bmp280_read_raw(bmp, out)` | Burst read de 6 bytes (`0xF7..0xFC`) com ADC bruto de 20 bits de pressão e temperatura. |
+| `bmp280_compensate(calib, raw, temp_c, pa)` | Aplica as fórmulas oficiais do datasheet Bosch (função pura para testes/validação). |
+| `bmp280_read(bmp, out)` | Lê pressão [Pa], temperatura [°C] e altitude relativa [m] em um único burst I2C. |
+| `bmp280_read_pa(bmp, out_pa)` / `bmp280_read_temp_c(bmp, out_temp_c)` | Leituras individuais já compensadas. |
+| `bmp280_read_altitude_m(bmp, out_alt_m)` | Altitude relativa [m] usando a pressão de referência configurada. |
+| `bmp280_set_reference_pressure(bmp, ref_pa)` | Define a pressão de referência do launchpad (`P0`, em Pa). |
+| `bmp280_calibrate_reference_pressure(bmp, n, out_pa)` | Captura a média de `n` amostras no launchpad e zera a altitude AGL. |
+| `BMP280_I2C_ADDR_SDO_LOW/HIGH` | Endereços I2C de 7 bits (`0x76` = SDO em GND, `0x77` = SDO em 3,3 V). |
 
 ## Componente `microsd`
 
@@ -214,6 +267,11 @@ pio run -d examples/test_lsm6ds3
 pio run -d examples/test_lsm6ds3 -t upload
 pio device monitor -d examples/test_lsm6ds3
 
+# Exemplo BMP280
+pio run -d examples/test_bmp280
+pio run -d examples/test_bmp280 -t upload
+pio device monitor -d examples/test_bmp280
+
 # Exemplo MicroSD (cartão formatado em FAT32)
 pio run -d examples/test_microsd
 pio run -d examples/test_microsd -t upload
@@ -250,6 +308,20 @@ Sintoma clássico de montagem: se **SDA ou SCL não ficarem em ~3,3 V em repouso
 acha nenhum endereço. O exemplo mede o nível idle das linhas no boot
 (`Niveis idle: SDA=.. SCL=..`) e tem uma varredura I2C opcional
 (`I2C_SCAN_ENABLED`, desligada por padrão) para ajudar nesse diagnóstico.
+
+### BMP280 (módulo GY-BMP280)
+
+Compartilha o mesmo barramento I2C do LSM6DS3 (`SDA = GPIO8`, `SCL = GPIO9`) e
+os mesmos **pull-ups externos de 4,7 kΩ** para 3,3 V (se não houver no módulo):
+
+| GY-BMP280 | ESP32-S3 (padrão de `test_bmp280`) |
+| --------- | ---------------------------------- |
+| VCC | 3,3 V *(conferir se o módulo tem regulador LDO antes de usar 5 V)* |
+| GND | GND (comum ao ESP32) |
+| SDA | GPIO8 |
+| SCL | GPIO9 |
+| CSB | 3,3 V *(obrigatório em nível alto para modo I2C)* |
+| SDO | define o endereço (`0x76` = GND, `0x77` = 3,3 V) |
 
 ### MicroSD (módulo breakout ou conector SMD)
 
