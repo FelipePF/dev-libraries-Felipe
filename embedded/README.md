@@ -21,7 +21,7 @@ sensor**:
                         │ inclui lsm6ds3.h e passa o handle I2C
                         ▼
 ┌──────────────────────────────────────────────┐
-│ components/sensor_lsm6ds3                     │  ← driver do sensor
+│ components/lsm6ds3                             │  ← driver do sensor
 │  • lsm6ds3_init()                             │
 │  • lsm6ds3_read_accel_raw() / _gyro_raw()     │
 │  • regras de negócio do sensor (WHO_AM_I,     │
@@ -45,9 +45,9 @@ sensor**:
 - **Acesso direto ao `i2c_master` do ESP-IDF**, sem camada de abstração
   intermediária. Menos código, menos indireção e uso pleno dos recursos do
   driver oficial.
-- **Um componente por sensor**, com prefixo no nome do diretório
-  (`sensor_<modelo>`) e nos símbolos públicos (`lsm6ds3_*`), evitando colisão
-  entre drivers.
+- **Um componente por sensor**, com diretório igual ao nome do chip
+  (`lsm6ds3/`, `microsd/`, sem prefixo `sensor_`) e símbolos públicos
+  prefixados pelo modelo (`lsm6ds3_*`), seguindo a decisão D10.
 - **Exemplos isolados**: cada exemplo é um projeto ESP-IDF completo, com seu
   próprio `CMakeLists.txt` e `platformio.ini`, e aponta para `components/` via
   `EXTRA_COMPONENT_DIRS`.
@@ -57,7 +57,7 @@ sensor**:
 ```
 embedded/
 ├── components/                     # Componentes do ESP-IDF (bibliotecas)
-│   ├── sensor_lsm6ds3/
+│   ├── lsm6ds3/
 │   │   ├── CMakeLists.txt          # idf_component_register(...)
 │   │   ├── include/
 │   │   │   └── lsm6ds3.h           # API pública, registradores e macros
@@ -87,7 +87,7 @@ embedded/
 └── README.md
 ```
 
-## Componente `sensor_lsm6ds3`
+## Componente `lsm6ds3`
 
 O componente encapsula tudo que é específico do LSM6DS3:
 
@@ -155,7 +155,7 @@ sincronização física (`fflush` + `fsync`).
 
 ### Decisão de arquitetura: barramento SPI
 
-Ao contrário do I2C compartilhado do `sensor_lsm6ds3`, o cartão MicroSD costuma
+Ao contrário do I2C compartilhado do `lsm6ds3`, o cartão MicroSD costuma
 usar um barramento SPI dedicado (e muitos módulos breakout baratos não colocam
 MISO em alta impedância com CS alto). Por padrão
 (`spi_bus_already_initialized = false`), `microsd_mount()` inicializa o
@@ -276,7 +276,7 @@ escritas na flash do cartão. Em protoboard com jumpers longos, reduzir
 
 ## Como adicionar um novo sensor
 
-1. Crie `components/sensor_<modelo>/` com `include/<modelo>.h`,
+1. Crie `components/<modelo>/` com `include/<modelo>.h`,
    `<modelo>.c` e `CMakeLists.txt`.
 2. Exponha uma API pública com prefixo do modelo (ex.: `bme280_init`).
 3. No `idf_component_register`, liste `REQUIRES driver`.
@@ -286,8 +286,8 @@ escritas na flash do cartão. Em protoboard com jumpers longos, reduzir
 
 ## Convenções
 
-- Diretórios de componente em minúsculas: `sensor_lsm6ds3`, não
-  `sensor_LSM6DS3`.
+- Diretórios de componente em minúsculas e iguais ao nome do chip: `lsm6ds3`,
+  não `sensor_lsm6ds3` nem `LSM6DS3`.
 - Símbolos públicos prefixados com o nome do sensor (`lsm6ds3_*`).
 - Um único cabeçalho público por componente, em `include/`.
 - Funções retornam `esp_err_t`; a aplicação decide como tratar o erro.
