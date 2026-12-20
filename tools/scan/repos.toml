@@ -1,0 +1,119 @@
+# Configuração da varredura de repositórios do dev-libraries.
+# Rode: python3 tools/scan/scan.py
+# Saída: docs/matriz.csv + docs/inventario.md
+
+# Pastas ignoradas em qualquer repositório (vendored code, caches, builds)
+exclui_dirs = [
+    ".git",
+    "node_modules",
+    ".pio",
+    ".venv",
+    "venv",
+    "__pycache__",
+    ".history",
+    ".mcp-backups",
+    ".ipynb_checkpoints",
+    ".cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".opencode",
+    ".vscode",
+    ".github",
+    "build",
+    "logs",
+    "data",
+    "flight_records",
+]
+
+# Regras de normalização: regex -> item canônico (aplicadas na ordem)
+[aliases]
+"^sandeepmistry/LoRa(@.*)?$" = "lora-sandeepmistry"
+"^LoRa\\.h$" = "lora-sandeepmistry"
+"^mikalhart/TinyGPSPlus(@.*)?$" = "tinygpsplus"
+"^TinyGPS(\\+\\+|Plus)\\.h$" = "tinygpsplus"
+"^adafruit/Adafruit BME280 Library(@.*)?$" = "adafruit-bme280"
+"^Adafruit_BME280\\.h$" = "adafruit-bme280"
+"^adafruit/Adafruit BMP280 Library(@.*)?$" = "adafruit-bmp280"
+"^Adafruit_BMP280\\.h$" = "adafruit-bmp280"
+"^adafruit/Adafruit BMP5xx Library(@.*)?$" = "adafruit-bmp5xx"
+"^Adafruit_BMP5xx\\.h$" = "adafruit-bmp5xx"
+"^Adafruit_LSM6DS3\\.h$" = "adafruit-lsm6ds3"
+"^adafruit/Adafruit BusIO(@.*)?$" = "adafruit-busio"
+"^Adafruit_Sensor\\.h$" = "adafruit-sensor"
+"^WiFi\\.h$" = "arduino-wifi"
+"^WebServer\\.h$" = "arduino-webserver"
+"^LittleFS\\.h$" = "littlefs"
+"^FS\\.h$" = "arduino-fs"
+"^SD\\.h$" = "arduino-sd"
+"^Wire\\.h$" = "arduino-wire"
+"^SPI\\.h$" = "arduino-spi"
+"^unity\\.h$" = "unity-test"
+"^freertos/(.*)" = "freertos"
+"^esp_[a-z0-9_]+\\.h$" = "esp-idf"
+"^(math|stdint|stdlib|string|stdio|stdbool|unistd|errno|malloc|memory)\\.h$" = ""
+"^serial([=>].*)?$" = "pyserial"
+"^Flask_SocketIO([=>].*)?$" = "flask-socketio"
+"^python-socketio([=>].*)?$" = "socketio"
+"^flask([=>].*)?$" = "flask"
+"^pyserial([=>].*)?$" = "pyserial"
+"^rocketpy$" = "rocketpy"
+"^pandas([=>].*)?$" = "pandas"
+"^numpy([=>].*)?$" = "numpy"
+"^scipy([=>].*)?$" = "scipy"
+"^matplotlib([=>].*)?$" = "matplotlib"
+"^reportlab([=>].*)?$" = "reportlab"
+"^gunicorn([=>].*)?$" = "gunicorn"
+"^pytest([=>].*)?$" = "pytest"
+"^ruff([=>].*)?$" = "ruff"
+"^platformio$" = "platformio"
+"^(self|the|a|an|this|actual|current|pip|pip_.*|typing|__future__|os|sys|re|json|math|ast|warnings|logging|collections|datetime|functools|itertools|pathlib|subprocess|time|random|argparse|contextlib|copy|csv|io|shutil|traceback|typing_extensions|unittest|urllib|uuid|enum|dataclasses|abc|asyncio|base64|glob|hmac|pickle|queue|socket|string|struct|textwrap|threading|typing_.*)$" = ""
+
+# Classificação por categoria (item -> categoria). Itens não listados ganham
+# categoria pela origem do sinal (ex.: import python -> biblioteca-python).
+[categorias]
+lora-sandeepmistry = "biblioteca-c"
+tinygpsplus = "biblioteca-c"
+adafruit-bme280 = "biblioteca-c"
+adafruit-bmp280 = "biblioteca-c"
+adafruit-bmp5xx = "biblioteca-c"
+adafruit-lsm6ds3 = "biblioteca-c"
+adafruit-busio = "biblioteca-c"
+adafruit-sensor = "biblioteca-c"
+freertos = "framework"
+esp-idf = "framework"
+unity-test = "ferramenta"
+platformio = "ferramenta"
+flask = "biblioteca-python"
+flask-socketio = "biblioteca-python"
+socketio = "biblioteca-python"
+pyserial = "biblioteca-python"
+rocketpy = "biblioteca-python"
+pandas = "biblioteca-python"
+numpy = "biblioteca-python"
+scipy = "biblioteca-python"
+matplotlib = "biblioteca-python"
+reportlab = "biblioteca-python"
+gunicorn = "ferramenta"
+pytest = "ferramenta"
+ruff = "ferramenta"
+
+# Caminhos relativos à raiz do dev-libraries (repositórios irmãos em ../)
+[[repos]]
+nome = "satellite"
+path = "../satellite"
+
+[[repos]]
+nome = "flight-computer"
+path = "../flight-computer"
+
+[[repos]]
+nome = "recovery-webui"
+path = "../recovery-webui"
+
+[[repos]]
+nome = "analysis"
+path = "../analysis"
+
+[[repos]]
+nome = "flight-simulations"
+path = "../flight-simulations"

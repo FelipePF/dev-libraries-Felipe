@@ -9,7 +9,7 @@
  *
  * ## Decisão de arquitetura — gerenciamento do barramento SPI
  *
- * Diferente do `sensor_lsm6ds3` (que compartilha o barramento I2C com vários
+ * Diferente do `lsm6ds3` (que compartilha o barramento I2C com vários
  * sensores e por isso recebe o handle pronto), o cartão MicroSD normalmente
  * opera em um barramento SPI dedicado (ex.: `SPI2_HOST`). Além disso, módulos
  * breakout baratos frequentemente não colocam MISO em alta impedância quando
