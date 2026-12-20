@@ -67,6 +67,11 @@ embedded/
 │   │   ├── include/
 │   │   │   └── bmp280.h            # API pública, registradores e BMP280 vs BMP390
 │   │   └── bmp280.c                # Implementação (I2C, NVM, compensação Bosch)
+│   ├── rfm95w/
+│   │   ├── CMakeLists.txt          # idf_component_register(...)
+│   │   ├── include/
+│   │   │   └── rfm95w.h            # API pública LoRa, registradores e pinagem PLACALORA
+│   │   └── rfm95w.c                # Implementação (SPI, SX1276 915 MHz TX/RX)
 │   └── microsd/
 │       ├── CMakeLists.txt          # idf_component_register(...)
 │       ├── include/
@@ -86,6 +91,12 @@ embedded/
 │   │   └── main/
 │   │       ├── CMakeLists.txt      # Registra main.c e REQUIRES bmp280
 │   │       └── main.c              # Self-test Bosch, calibração e leitura I2C
+│   ├── test_rfm95w/
+│   │   ├── CMakeLists.txt          # Projeto ESP-IDF; expõe ../../components
+│   │   ├── platformio.ini          # Ambiente de build/flash
+│   │   └── main/
+│   │       ├── CMakeLists.txt      # Registra main.c e REQUIRES rfm95w
+│   │       └── main.c              # Teste TX/RX LoRa 915 MHz na PLACALORA
 │   └── test_microsd/
 │       ├── CMakeLists.txt          # Projeto ESP-IDF; expõe ../../components
 │       ├── platformio.ini          # Ambiente de build/flash
@@ -197,6 +208,34 @@ não cria o barramento I2C e recebe `i2c_master_dev_handle_t` da aplicação.
 | `bmp280_calibrate_reference_pressure(bmp, n, out_pa)` | Captura a média de `n` amostras no launchpad e zera a altitude AGL. |
 | `BMP280_I2C_ADDR_SDO_LOW/HIGH` | Endereços I2C de 7 bits (`0x76` = SDO em GND, `0x77` = SDO em 3,3 V). |
 
+## Componente `rfm95w` (LoRa / `PLACALORA`)
+
+Driver do transceptor LoRa **HopeRF RFM95W (Semtech SX1276)** em 915 MHz para a
+placa adaptadora **PLACALORA** (ver `kicad/README.md`). Assim como
+`sensor_lsm6ds3` e `bmp280`, o driver **não cria o barramento SPI**: recebe
+`spi_device_handle_t` (SPI modo 0) da aplicação.
+
+- Valida `RegVersion (0x42) == 0x12`, executa reset por hardware opcional e
+  configura o modo LoRa em 915 MHz (`LowFrequencyModeOn = 0`).
+- Usa `PA_BOOST` (2–20 dBm), habilitando `RegPaDac = 0x87` e `RegOcp = 140 mA`
+  automaticamente acima de 17 dBm.
+- Ajusta `LowDataRateOptimize` automaticamente quando `Ts >= 16 ms` e devolve
+  `RSSI` [dBm] e `SNR` [dB] corrigidos conforme a seção 5.5.5 do datasheet
+  SX1276.
+
+### API pública (`rfm95w`)
+
+| Símbolo | Descrição |
+| ------- | --------- |
+| `rfm95w_init(radio, config)` | Faz reset opcional, valida `RegVersion = 0x12`, entra em LoRa e aplica a config RF. |
+| `rfm95w_set_frequency(radio, freq_hz)` | Configura portadora em Hz (padrão `915000000`). |
+| `rfm95w_set_tx_power(radio, power_dbm)` | Define potência TX `2..20 dBm` em `PA_BOOST`. |
+| `rfm95w_set_modem_config(radio, bw, sf, cr, crc)` | Configura BW, SF (`6..12`), CR (`4/5..4/8`), CRC e `LowDataRateOptimize`. |
+| `rfm95w_set_sync_word(radio, sw)` / `rfm95w_set_preamble_length(radio, n)` | Configura Sync Word (`0x12` privado, `0x34` LoRaWAN) e preâmbulo. |
+| `rfm95w_send(radio, data, len, timeout_ms)` | Envia pacote de 1..255 bytes e aguarda `TxDone`. |
+| `rfm95w_receive(radio, out, timeout_ms)` | Recebe pacote em `RXCONTINUOUS` (ou non-blocking com `timeout_ms = 0`) com RSSI e SNR. |
+| `rfm95w_set_mode_sleep/standby/rx_continuous(radio)` | Troca direta de modo de operação. |
+
 ## Componente `microsd`
 
 Wrapper de registro de dados de voo em cartão MicroSD formatado em **FAT32**,
@@ -272,6 +311,11 @@ pio run -d examples/test_bmp280
 pio run -d examples/test_bmp280 -t upload
 pio device monitor -d examples/test_bmp280
 
+# Exemplo RFM95W / PLACALORA (conectar antena 915 MHz antes de transmitir!)
+pio run -d examples/test_rfm95w
+pio run -d examples/test_rfm95w -t upload
+pio device monitor -d examples/test_rfm95w
+
 # Exemplo MicroSD (cartão formatado em FAT32)
 pio run -d examples/test_microsd
 pio run -d examples/test_microsd -t upload
@@ -322,6 +366,26 @@ os mesmos **pull-ups externos de 4,7 kΩ** para 3,3 V (se não houver no módulo
 | SCL | GPIO9 |
 | CSB | 3,3 V *(obrigatório em nível alto para modo I2C)* |
 | SDO | define o endereço (`0x76` = GND, `0x77` = 3,3 V) |
+
+### RFM95W / PLACALORA (LoRa 915 MHz)
+
+Ligações padrão no ESP32-S3 (`SPI3_HOST` — sem conflito com I2C em GPIO8/9 nem
+com o MicroSD em `SPI2_HOST` GPIO10..13):
+
+| PLACALORA (header) | Sinal | ESP32-S3 (padrão de `test_rfm95w`) |
+| ------------------ | ----- | ---------------------------------- |
+| J1.5 | VCC | 3,3 V *(não tolera 5 V; pico ~120 mA em +20 dBm)* |
+| J1.2 / J2.9 / J2.16 | GND | GND (comum ao ESP32) |
+| J2.12 | NSS | GPIO4 |
+| J2.13 | SCK | GPIO5 |
+| J2.14 | MOSI | GPIO6 |
+| J2.15 | MISO | GPIO7 |
+| J2.11 | RESET | GPIO15 |
+| J1.6 | DIO0 | GPIO16 *(opcional; acelera detecção de `TxDone`/`RxDone`)* |
+
+> **Aviso de RF:** conecte sempre uma antena de 915 MHz ao conector SMA da
+> `PLACALORA` antes de executar transmissões (`RFM95W_ROLE_TX = 1`), para não
+> danificar o estágio `PA_BOOST`.
 
 ### MicroSD (módulo breakout ou conector SMD)
 
